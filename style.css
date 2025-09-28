@@ -1,0 +1,199 @@
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', sans-serif;
+  background-color: #111;
+  color: #eee;
+  line-height: 1.7;
+  background: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center fixed;
+  background-size: cover;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 30px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Alley sidebars */
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  background: url('https://i.pinimg.com/originals/01/84/82/01848284003dddae20b94a570e29bbbf.jpg') repeat-y;
+  background-size: cover;
+  z-index: 1;
+}
+.sidebar.left { left: 0; }
+.sidebar.right { right: 0; }
+
+nav {
+  margin-bottom: 40px;
+  z-index: 2;
+}
+nav a {
+  color: #ddd;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #ff4c4c;
+}
+
+h1, h2 {
+  font-family: Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.container {
+  max-width: 900px;
+  background: rgba(20, 20, 20, 0.9);
+  padding: 40px;
+  border: 2px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  z-index: 2;
+}
+
+button, .btn {
+  background: #222;
+  color: #eee;
+  border: 2px solid #444;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+button:hover, .btn:hover {
+  background: #ff4c4c;
+  border-color: #ff4c4c;
+  color: #fff;
+}
+/* --- Cool Fade-In Animation for Containers --- */
+.container {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Smooth Link Underline Hover --- */
+nav a {
+  position: relative;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #ff4c4c;
+  transition: width 0.3s;
+}
+nav a:hover::after {
+  width: 100%;
+}
+
+/* --- Image Zoom Effect on Hover --- */
+.container img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border-radius: 8px;
+}
+.container img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(255, 76, 76, 0.5);
+}
+
+/* --- Button Glow Animation --- */
+button, .btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background: #222;
+  color: #eee;
+  border: 2px solid #444;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button:hover, .btn:hover {
+  background: #ff4c4c;
+  border-color: #ff4c4c;
+  color: #fff;
+}
+
+button::after, .btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px; /* match your button corners */
+  box-shadow: 0 0 20px rgba(255, 76, 76, 0.7);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: -1;
+}
+
+button:hover::after, .btn:hover::after {
+  opacity: 1;
+}
+
+/* --- Sidebar Parallax Effect on Scroll --- */
+.sidebar {
+  transition: transform 0.3s ease;
+}
+body.scroll .sidebar.left {
+  transform: translateY(-20px);
+}
+body.scroll .sidebar.right {
+  transform: translateY(20px);
+}
+
+/* --- Subtle Text Shadow for Headings --- */
+h1, h2 {
+  text-shadow: 1px 1px 6px rgba(255, 76, 76, 0.6);
+}
+
+/* --- Form Input Focus Glow --- */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #ff4c4c;
+  box-shadow: 0 0 8px rgba(255, 76, 76, 0.7);
+  transition: all 0.3s;
+}
+
+/* --- Subtle Overlay Pulse Animation --- */
+.overlay {
+  animation: pulseOverlay 5s infinite alternate;
+}
+
+@keyframes pulseOverlay {
+  0% { background: rgba(0, 0, 0, 0.8); }
+  100% { background: rgba(0, 0, 0, 0.85); }
+}
+
+/* --- Grid Item Hover Lift --- */
+.container > div[style*="grid"] > div {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.container > div[style*="grid"] > div:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(255, 76, 76, 0.4);
+}
